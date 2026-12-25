@@ -19,15 +19,15 @@ def incoming_sms():
     return ""
 
 def outging_sms(number,department,body):
-    account_sid = 'AC3edc22200ecf6413ddb792ba3e9d878d'
-    auth_token = '131ce5e911472ea66e78a0a7c7e0d9d3'
+    account_sid = os.environ["TWILIO_ACCOUNT_SID"]
+    auth_token = os.environ["TWILIO_AUTH_TOKEN"]
     client = Client(account_sid, auth_token)
 
     return_message="Your response that has been sent to "+department+". Kindly wait for futher details. "
     message = client.messages \
                     .create(
                         body=return_message,
-                        from_='+19403985871',
+                        from_=os.environ["TWILIO_FROM_NUMBER"],
                         to=number
                     )
     print(message.sid)
